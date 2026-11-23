@@ -30,11 +30,18 @@ Sur macOS ou Linux, utiliser `python3` à la place de `python` si nécessaire.
 
 Sur [localhost:5000](http://127.0.0.1:5000/), chercher **jardin**. L’application indexe les JSON générés dans `output/`.
 
-## Où intervenir
+## Organisation du code
 
-- **Découpage et normalisation** — `cleaner.py` et `arrete_separate.py`.
-- **Extraction des champs** — `extractors/` contient notamment les règles des articles, des visas et des autorités.
-- **Restitution** — `app.py`, `controllers/`, `models/` et `views/` organisent la recherche et les pages.
+| Chemin | Rôle |
+| --- | --- |
+| `diplomaatique.py` | Lancement de l’extraction des arrêtés et export des résultats en JSON. |
+| `cleaner.py` et `arrete_separate.py` | Nettoyage du texte OCR et découpage du recueil en arrêtés. |
+| `extractors/` | Règles d’extraction des articles, métadonnées, autorités et autres champs des arrêtés. |
+| `app.py` et `controllers/` | Application Flask, recherche, filtres et accès au détail des arrêtés. |
+| `models/` | Initialisation de SQLite, import des résultats JSON et requêtes de recherche. |
+| `views/` | Pages HTML et styles de l’interface de consultation. |
+| `exemple/` | Recueil fictif, contexte associé et exemples de résultats JSON. |
+| `tests/` | Vérification des identifiants des arrêtés et de l’extraction des articles. |
 
 La qualité des champs dépend du texte OCR. L’exemple du jardin montre un cas où l’autorité émettrice demande une relecture.
 
